@@ -1,0 +1,56 @@
+:root {
+  --bg: #f7f5f2;
+  --surface: #ffffff;
+  --border: #e6e1da;
+  --text: #141821;
+  --muted: #5b6475;
+  --accent: #ff7a1a;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0b0e14;
+  --surface: #121722;
+  --border: #273044;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+.preview {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+}
+
+.preview h1 span {
+  color: var(--accent);
+}
+
+.preview p {
+  color: var(--muted);
+}
+
+/* Navbar and footer stay dark in both themes */
+.navbar,
+.footer {
+  --bg: #0b0e14;
+  --surface: #121722;
+  --border: #273044;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  color: var(--text);
+}

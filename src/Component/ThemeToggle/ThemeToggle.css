@@ -1,0 +1,31 @@
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.theme-toggle svg {
+  position: relative;
+  box-sizing: content-box;
+  padding: 6px;
+  color: var(--muted);
+}
+
+.theme-toggle svg.is-active {
+  color: #111;
+}
+
+.theme-toggle__knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: var(--accent);
+}

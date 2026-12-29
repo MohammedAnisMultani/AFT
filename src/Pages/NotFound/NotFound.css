@@ -1,0 +1,13 @@
+.not-found {
+  min-height: 60vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+}
+
+.not-found a {
+  color: var(--accent);
+}
