@@ -12,6 +12,7 @@ import Account from './Pages/Account/Account';
 import Checkout from './Pages/Checkout/Checkout';
 import CartDrawer from './Component/CartDrawer/CartDrawer';
 import Orders from './Pages/Orders/Orders';
+import Admin from './Pages/Admin/Admin';
 
 export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
@@ -28,6 +29,7 @@ export default function App() {
           <Route path='/account' element={<Account/>}/>
           <Route path='/checkout' element={<Checkout items={items} total={total} onPlaced={clearCart}/>}/>
           <Route path='/orders' element={<Orders/>}/>
+          <Route path='/admin' element={<Admin/>}/>
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

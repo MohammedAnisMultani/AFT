@@ -12,6 +12,8 @@ export function useProducts() {
       const { data, error } = await supabase
         .from('products')
         .select('id, name, category, price, rating, tag, art')
+        .eq('is_deal', false)
+        .eq('is_active', true)
         .order('id');
 
       if (error) {
