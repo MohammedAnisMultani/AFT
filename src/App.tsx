@@ -1,18 +1,21 @@
 import { MotionConfig } from 'framer-motion';
 import { useState } from 'react';
 import { Route, Routes } from 'react-router';
-import CartDrawer from './Component/CartDrawer/CartDrawer';
 import { useCart } from './Component/CartDrawer/useCart';
 import Footer from './Component/Footer/Footer';
 import Navbar from './Component/Navbar/Navbar';
 import ScrollManager from './Component/ScrollManager/ScrollManager';
 import NotFound from './Pages/NotFound/NotFound';
 import Home from './Pages/Home';
-import Shop from './Pages/Shop';
+import Shop from './Pages/Shop/Shop';
+import Account from './Pages/Account/Account';
+import Checkout from './Pages/Checkout/Checkout';
+import CartDrawer from './Component/CartDrawer/CartDrawer';
+import Orders from './Pages/Orders/Orders';
 
 export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
-  const { items, count, total, addItem, setQty } = useCart();
+  const { items, count, total, addItem, setQty, clearCart } = useCart();
 
   return (
     <MotionConfig reducedMotion="user">
@@ -22,6 +25,9 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home onAdd={addItem} />} />
           <Route path="/shop" element={<Shop onAdd={addItem} />} />
+          <Route path='/account' element={<Account/>}/>
+          <Route path='/checkout' element={<Checkout items={items} total={total} onPlaced={clearCart}/>}/>
+          <Route path='/orders' element={<Orders/>}/>
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

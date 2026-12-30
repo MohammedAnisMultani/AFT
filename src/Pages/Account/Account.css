@@ -1,0 +1,42 @@
+.account {
+  min-height: 70vh;
+  display: grid;
+  place-content: center;
+  padding: 20px;
+}
+
+.account__card {
+  display: grid;
+  gap: 14px;
+  width: min(380px, 90vw);
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.account__card input,
+.account__card button {
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font: inherit;
+}
+
+.account__card input {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.account__card button {
+  background: var(--accent);
+  color: #111;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account__card .account__switch {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}

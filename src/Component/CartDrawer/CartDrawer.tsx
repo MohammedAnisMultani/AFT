@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Minus, Plus, Trash2, X } from 'lucide-react';
 import { useEffect } from 'react';
+import { useNavigate } from 'react-router';
 import ProductArt from '../ProductCard/ProductArt';
 import type { CartItem } from './useCart';
 import './CartDrawer.css';
@@ -16,13 +17,19 @@ type Props = {
 const rupees = (value: number) => `₹${value.toLocaleString('en-IN')}`;
 
 export default function CartDrawer({ open, items, total, onClose, onQty }: Props) {
-  // Close with the Escape key
+  const navigate = useNavigate();
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
+
+  const checkout = () => {
+    onClose();
+    navigate('/checkout');
+  };
 
   return (
     <AnimatePresence>
@@ -82,7 +89,7 @@ export default function CartDrawer({ open, items, total, onClose, onQty }: Props
                 <span>Total</span>
                 <strong>{rupees(total)}</strong>
               </div>
-              <button type="button" className="cart__checkout" disabled={items.length === 0}>
+              <button type="button" className="cart__checkout" disabled={items.length === 0} onClick={checkout}>
                 Checkout
               </button>
             </div>

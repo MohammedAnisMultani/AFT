@@ -31,14 +31,15 @@ export function useCart() {
         : [...list, { id, name, price, art, qty: 1 }]
     );
 
-  // A quantity of 0 removes the item
   const setQty = (id: number, qty: number) =>
     setItems((list) =>
       list.map((item) => (item.id === id ? { ...item, qty } : item)).filter((item) => item.qty > 0)
     );
 
+  const clearCart = () => setItems([]);
+
   const count = items.reduce((sum, item) => sum + item.qty, 0);
   const total = items.reduce((sum, item) => sum + item.qty * item.price, 0);
 
-  return { items, count, total, addItem, setQty };
+  return { items, count, total, addItem, setQty, clearCart };
 }

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Heart, Menu, Search, ShoppingCart, X } from 'lucide-react';
+import { Heart, Menu, Search, ShoppingCart, User, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
@@ -50,7 +50,10 @@ export default function Navbar({ cartCount, onCartClick }: { cartCount: number; 
 
         <div className="navbar__actions">
           <ThemeToggle />
-
+          <Link to="/account" className="navbar__icon" aria-label="My account">
+          <User size={20} />
+          </Link>
+          
           <button type="button" className="navbar__icon navbar__wishlist" aria-label="Wishlist">
             <Heart size={20} />
           </button>
