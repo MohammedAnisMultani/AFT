@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../../Context/AuthContext';
 import { supabase } from '../../lib/supabase';
-import AdminOrders from './AdminOrders';
-import AdminProducts from './AdminProducts';
 import './Admin.css';
+import AdminProducts from './AdminProducts';
+import AdminOrders from './AdminOrders';
 
 export default function Admin() {
   const { user } = useAuth();

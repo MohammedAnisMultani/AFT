@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import type { NewItem } from '../../Component/CartDrawer/useCart';
+import { useSearchParams } from 'react-router';
 import { useProducts } from '../../Component/BestSellers/useProducts';
+import type { NewItem } from '../../Component/CartDrawer/useCart';
 import ProductCard from '../../Component/ProductCard/ProductCard';
 import './Shop.css';
 
 export default function Shop({ onAdd }: { onAdd: (item: NewItem) => void }) {
   const { products, loading, error } = useProducts();
-  const [search, setSearch] = useState('');
-  const [category, setCategory] = useState('All');
+  const [params, setParams] = useSearchParams();
+  const search = params.get('q') ?? ''; // the word in the address bar
+  const [category, setCategory] = useState(params.get('category') ?? 'All'); // from the address bar
   const [sort, setSort] = useState('default');
 
   const categories = ['All', ...new Set(products.map((p) => p.category))];
@@ -31,7 +33,7 @@ export default function Shop({ onAdd }: { onAdd: (item: NewItem) => void }) {
           placeholder="Search tools..."
           aria-label="Search tools"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => setParams({ q: e.target.value }, { replace: true })}
         />
         <select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Category">
           {categories.map((name) => (

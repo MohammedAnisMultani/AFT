@@ -1,69 +1,55 @@
 import { motion } from 'framer-motion';
-import { Check, ShoppingCart } from 'lucide-react';
+import { ShoppingCart } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { supabase } from '../../lib/supabase';
+import type { NewItem } from '../CartDrawer/useCart';
 import ProductArt from '../ProductCard/ProductArt';
-import './DealOfWeek.css';
 import { useCountdown } from './useCountdown';
+import './DealOfWeek.css';
 
-export default function DealOfWeek({ onAdd }: { onAdd: () => void }) {
+export default function DealOfWeek({ onAdd }: { onAdd: (item: NewItem) => void }) {
   const timeLeft = useCountdown();
-  const [added, setAdded] = useState(false);
+  const [deal, setDeal] = useState<NewItem | null>(null);
 
+  // Get the deal product from Supabase
   useEffect(() => {
-    if (!added) return;
-    const timer = setTimeout(() => setAdded(false), 1200);
-    return () => clearTimeout(timer);
-  }, [added]);
+    supabase
+      .from('products')
+      .select('id, name, price, art')
+      .eq('is_deal', true)
+      .eq('is_active', true)
+      .limit(1)
+      .then(({ data }) => setDeal((data?.[0] as NewItem) ?? null));
+  }, []);
 
-  const handleAdd = () => {
-    onAdd();
-    setAdded(true);
-  };
+  if (!deal) return null; // no deal, so show nothing
 
   return (
-    <motion.section
-      className="deal"
-      id="deals"
-      initial={{ opacity: 0, scale: 0.95 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-    >
+    <section className="deal" id="deals">
       <div>
         <h2>Deal of the week</h2>
-        <h3>Circular Saw 1400W</h3>
+        <h3>{deal.name}</h3>
         <p className="deal__price">
-          <strong>₹4,999</strong> <del>₹6,499</del>
+          <strong>₹{deal.price.toLocaleString('en-IN')}</strong>
         </p>
 
         <div className="deal__timer">
           {Object.entries(timeLeft).map(([label, value]) => (
             <div key={label} className="deal__box">
-              <motion.strong
-                key={value}
-                initial={{ y: -12, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-              >
-                {String(value).padStart(2, '0')}
-              </motion.strong>
+              <strong>{String(value).padStart(2, '0')}</strong>
               <small>{label}</small>
             </div>
           ))}
         </div>
 
-        <motion.button type="button" className="deal__button" onClick={handleAdd} whileTap={{ scale: 0.95 }}>
-          {added ? <Check size={18} /> : <ShoppingCart size={18} />}
-          {added ? 'Added' : 'Add to cart'}
+        <motion.button type="button" className="deal__button" onClick={() => onAdd(deal)} whileTap={{ scale: 0.95 }}>
+          <ShoppingCart size={18} /> Add to cart
         </motion.button>
       </div>
 
-      <motion.div
-        className="deal__art"
-        animate={{ y: [0, -12, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <ProductArt type="saw" />
-      </motion.div>
-    </motion.section>
+      <div className="deal__art">
+        <ProductArt type={deal.art} />
+      </div>
+    </section>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import ProductArt from './ProductArt';
 import type { Product } from '../BestSellers/productData';
 import './ProductCard.css';
+import { Link } from 'react-router-dom';
 
 type Props = { product: Product; index: number; onAdd: () => void };
 
@@ -44,7 +45,9 @@ export default function ProductCard({ product, index, onAdd }: Props) {
         >
           <Heart size={19} fill={liked ? 'currentColor' : 'none'} />
         </motion.button>
-        <ProductArt type={product.art} />
+        <Link to={`/product/${product.id}`} aria-label={product.name}>
+  {product.image_url ? <img src={product.image_url} alt="" /> : <ProductArt type={product.art} />}
+</Link>
       </div>
 
       <small>{product.category}</small>

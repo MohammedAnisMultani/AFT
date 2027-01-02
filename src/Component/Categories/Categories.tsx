@@ -1,8 +1,14 @@
 import { motion } from 'framer-motion';
 import './Categories.css';
 import { categories } from './categoryData';
+import { useNavigate } from 'react-router-dom';
+import { useProducts } from '../BestSellers/useProducts';
 
 export default function Categories() {
+
+  const navigate = useNavigate();
+  const {products} = useProducts()
+
   return (
     <section className="categories" id="categories">
       <motion.h2
@@ -14,10 +20,12 @@ export default function Categories() {
       </motion.h2>
 
       <div className="categories__grid">
-        {categories.map(({ name, count, icon: Icon }, index) => (
+        {categories.map(({ name, icon: Icon }, index) => (
           <motion.a
             key={name}
             href="#shop"
+            onClick={(e) => { e.preventDefault();
+            navigate(`/shop?category=${encodeURIComponent(name)}`);}}
             className="categories__card"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -27,10 +35,10 @@ export default function Categories() {
             transition={{ delay: index * 0.08 }}
           >
             <span className="categories__icon">
-              <Icon size={26} />
+              <Icon size={26} />  
             </span>
             <strong>{name}</strong>
-            <small>{count} items</small>
+            <small>{products.filter((p)=> p.category === name).length} items</small>
           </motion.a>
         ))}
       </div>

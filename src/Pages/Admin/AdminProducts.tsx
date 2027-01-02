@@ -1,17 +1,32 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 
-type Item = { id: number; name: string; price: number; stock: number; is_active: boolean };
+type Item = {
+  id: number; name: string; price: number; stock: number; is_active: boolean;
+  description: string; image_url: string | null;
+};
 
 function Row({ item }: { item: Item }) {
   const [form, setForm] = useState(item);
   const [message, setMessage] = useState('');
 
   const save = async () => {
-    const { price, stock, is_active } = form;
+    const { price, stock, is_active, description, image_url } = form;
     const { error } = await supabase.from('products')
-      .update({ price, stock, is_active }).eq('id', item.id).select().single();
+      .update({ price, stock, is_active, description, image_url })
+      .eq('id', item.id).select().single();
     setMessage(error ? error.message : 'Saved');
+  };
+
+  const upload = async (file?: File) => {
+    if (!file) return;
+    setMessage('Uploading...');
+    const path = `${item.id}-${Date.now()}.${file.name.split('.').pop()}`;
+    const bucket = supabase.storage.from('product-images');
+    const { error } = await bucket.upload(path, file);
+    if (error) return setMessage(error.message);
+    setForm((f) => ({ ...f, image_url: bucket.getPublicUrl(path).data.publicUrl }));
+    setMessage('Uploaded. Now click Save.');
   };
 
   return (
@@ -20,6 +35,9 @@ function Row({ item }: { item: Item }) {
       <label>Price <input type="number" value={form.price} onChange={(e) => setForm({ ...form, price: Number(e.target.value) })} /></label>
       <label>Stock <input type="number" value={form.stock} onChange={(e) => setForm({ ...form, stock: Number(e.target.value) })} /></label>
       <label><input type="checkbox" checked={form.is_active} onChange={(e) => setForm({ ...form, is_active: e.target.checked })} /> Visible</label>
+      <textarea placeholder="Description" rows={2} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+      {form.image_url && <img src={form.image_url} alt="" width={60} />}
+      <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => upload(e.target.files?.[0])} />
       <button type="button" onClick={save}>Save</button>
       <span role="status">{message}</span>
     </div>
@@ -32,7 +50,7 @@ export default function AdminProducts() {
 
   const load = async () => {
     const { data, error } = await supabase.from('products')
-      .select('id, name, price, stock, is_active').eq('is_deal', false).order('id');
+    .select('id, name, price, stock, is_active, description, image_url').eq('is_deal', false).order('id');
     if (error) setError(error.message);
     else setItems(data);
   };

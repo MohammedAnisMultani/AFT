@@ -8,6 +8,7 @@ export type Product = {
   rating: number;
   tag: string;
   art: ArtType;
+  image_url? : string | null 
 };
 
 export const products: Product[] = [

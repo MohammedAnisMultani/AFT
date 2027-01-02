@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Heart, Menu, Search, ShoppingCart, User, X } from 'lucide-react';
+import { Heart, Menu, ShoppingCart, User, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
 import './Navbar.css';
+import SearchBox from '../SearchBox/SearchBox';
 
 const links = [
   { label: 'Home', to: '/' },
@@ -43,10 +44,7 @@ export default function Navbar({ cartCount, onCartClick }: { cartCount: number; 
           ))}
         </nav>
 
-        <label className="navbar__search">
-          <Search size={17} />
-          <input type="search" placeholder="Search tools..." />
-        </label>
+        <SearchBox className='navbar__search'/>
 
         <div className="navbar__actions">
           <ThemeToggle />
@@ -96,10 +94,9 @@ export default function Navbar({ cartCount, onCartClick }: { cartCount: number; 
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
           >
-            <label className="navbar__mobile-search">
-              <Search size={17} />
-              <input type="search" placeholder="Search tools..." />
-            </label>
+            
+            <SearchBox className='navbar__mobile-search'/>
+
             {links.map(({ label, to }) => (
               <Link
                 key={label}
